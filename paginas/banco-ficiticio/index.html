@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco Fictício - CyberStore</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .box {
+      background: linear-gradient(135deg, #1a1a1a, #222);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(255, 0, 79, 0.4);
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid rgba(255, 0, 79, 0.2);
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #ff004f;
+      text-align: center;
+      font-size: 2em;
+      text-shadow: 0 0 20px rgba(255, 0, 79, 0.5);
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    .order-info {
+      background: linear-gradient(135deg, #121212, #1a1a1a);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      border: 2px solid rgba(255, 0, 79, 0.2);
+      box-shadow: 0 0 20px rgba(255, 0, 79, 0.1);
+      animation: fadeIn 0.6s ease-out 0.2s both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .order-info p {
+      margin: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .order-info p:last-child {
+      border-bottom: none;
+    }
+
+    .order-info strong {
+      color: #ff004f;
+      font-size: 1.1em;
+    }
+
+    .order-info span {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+      color: #fff;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(255, 0, 79, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 30px rgba(255, 0, 79, 0.5);
+      background: linear-gradient(135deg, #ff3366, #ff6699);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-fail {
+      background: linear-gradient(135deg, #333, #444);
+      margin-top: 12px;
+    }
+
+    .btn-fail:hover {
+      background: linear-gradient(135deg, #444, #555);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .status {
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.1em;
+      display: none;
+      animation: slideDown 0.4s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .status.success {
+      background: linear-gradient(135deg, #00aa00, #00cc00);
+      color: #fff;
+      display: block;
+      box-shadow: 0 4px 20px rgba(0, 170, 0, 0.4);
+    }
+
+    .status.error {
+      background: linear-gradient(135deg, #aa0000, #cc0000);
+      color: #fff;
+      display: block;
+      box-shadow: 0 4px 20px rgba(170, 0, 0, 0.4);
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      color: #aaa;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .back-link:hover {
+      color: #ff004f;
+      background: rgba(255, 0, 79, 0.1);
+      transform: translateX(-5px);
+    }
+
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+      position: relative;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 30px;
+      margin-left: -15px;
+      margin-top: -15px;
+      border: 3px solid rgba(255, 0, 79, 0.3);
+      border-top-color: #ff004f;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: #ffaa00;
+      color: #000;
+    }
+
+    .status-paid {
+      background: #00aa00;
+      color: #fff;
+    }
+
+    .status-failed {
+      background: #aa0000;
+      color: #fff;
+    }
+  </style>
+  <link rel="shortcut icon" type="imagex/png" href="../../imagens/logocyber.png">
+</head>
+<body>
+  <div class="box">
+    <h3>💳 Banco Fictício</h3>
+    <div id="orderInfo" class="order-info">
+      <p style="text-align:center;color:#aaa">⏳ Carregando informações do pedido...</p>
+    </div>
+    <div id="status" class="status"></div>
+    <button class="btn" id="pay">✅ Aprovar Pagamento</button>
+    <button class="btn btn-fail" id="fail">❌ Recusar Pagamento</button>
+    <a id="back" href="../../site.html" class="back-link">← Voltar para a loja</a>
+  </div>
+  <script>
+    const apiBase = 'http://localhost:4000'
+    const params = new URLSearchParams(window.location.search)
+    const orderId = params.get('orderId')
+    const orderInfo = document.getElementById('orderInfo')
+    const status = document.getElementById('status')
+    const pay = document.getElementById('pay')
+    const fail = document.getElementById('fail')
+    const box = document.querySelector('.box')
+
+    async function loadOrder() {
+      if (!orderId) {
+        orderInfo.innerHTML = '<p style="color:#ff004f;text-align:center">❌ Pedido não encontrado</p>'
+        pay.disabled = true
+        fail.disabled = true
+        return
+      }
+      try {
+        const r = await fetch(apiBase + '/api/orders/' + orderId)
+        if (!r.ok) throw new Error('Pedido não encontrado')
+        const order = await r.json()
+        
+        const statusClass = `status-${order.status}`
+        const statusText = {
+          'pending': 'PENDENTE',
+          'paid': 'PAGO',
+          'failed': 'FALHADO'
+        }[order.status] || order.status.toUpperCase()
+        
+        orderInfo.innerHTML = `
+          <p><strong>ID do Pedido:</strong> <span>#${order.id}</span></p>
+          <p><strong>Produto:</strong> <span>${order.product}</span></p>
+          <p><strong>Preço:</strong> <span style="color:#ff004f;font-size:1.2em;font-weight:bold">R$ ${parseFloat(order.price).toFixed(2)}</span></p>
+          <p><strong>Método:</strong> <span>${order.method.toUpperCase()}</span></p>
+          <p><strong>Email:</strong> <span>${order.user_email}</span></p>
+          <p><strong>Status:</strong> <span class="status-badge ${statusClass}">${statusText}</span></p>
+        `
+        
+        if (order.status === 'paid' || order.status === 'failed') {
+          status.className = 'status ' + (order.status === 'paid' ? 'success' : 'error')
+          status.textContent = order.status === 'paid' ? '✅ Pagamento já foi aprovado!' : '❌ Pagamento foi recusado!'
+          pay.disabled = true
+          fail.disabled = true
+        }
+      } catch (e) {
+        orderInfo.innerHTML = '<p style="color:#ff004f;text-align:center">❌ Erro ao carregar pedido</p>'
+        pay.disabled = true
+        fail.disabled = true
+      }
+    }
+
+    async function confirm(success) {
+      if (!orderId) return
+      box.classList.add('loading')
+      
+      try {
+        const r = await fetch(apiBase + '/api/bank/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, success })
+        })
+        const j = await r.json()
+        
+        if (j.ok) {
+          status.className = 'status ' + (success ? 'success' : 'error')
+          status.textContent = success ? '✅ Pagamento aprovado com sucesso!' : '❌ Pagamento recusado!'
+          pay.disabled = true
+          fail.disabled = true
+          setTimeout(() => loadOrder(), 1500)
+        } else {
+          alert('Falha na confirmação')
+        }
+      } catch (e) {
+        alert('Erro de conexão. Tente novamente.')
+      } finally {
+        box.classList.remove('loading')
+      }
+    }
+    
+    pay.onclick = () => confirm(true)
+    fail.onclick = () => confirm(false)
+    loadOrder()
+  </script>
+</body>
+</html>

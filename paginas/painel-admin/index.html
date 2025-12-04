@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin - CyberStore</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .box {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(255, 0, 79, 0.3);
+      margin-bottom: 20px;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .box h3 {
+      margin-top: 0;
+      color: #ff004f;
+      font-size: 1.8em;
+      text-align: center;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #aaa;
+      font-size: 0.9em;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 0;
+      border-radius: 8px;
+      border: 2px solid #333;
+      background: #121212;
+      color: #fff;
+      font-size: 1em;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #ff004f;
+      box-shadow: 0 0 10px rgba(255, 0, 79, 0.3);
+    }
+
+    input.error {
+      border-color: #ff004f;
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      transition: all 0.3s;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 0, 79, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.loading {
+      position: relative;
+      color: transparent;
+    }
+
+    .btn.loading::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 50%;
+      left: 50%;
+      margin-left: -10px;
+      margin-top: -10px;
+      border: 2px solid #fff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      text-align: center;
+      width: 100%;
+    }
+
+    .back-link:hover {
+      color: #ff004f;
+    }
+
+    .error-message {
+      color: #ff004f;
+      font-size: 0.85em;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #121212;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    thead {
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+    }
+
+    th {
+      padding: 15px;
+      text-align: left;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.85em;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #333;
+    }
+
+    tbody tr {
+      transition: background 0.3s;
+    }
+
+    tbody tr:hover {
+      background: #222;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: #ffaa00;
+      color: #000;
+    }
+
+    .status-paid {
+      background: #00aa00;
+      color: #fff;
+    }
+
+    .status-failed {
+      background: #aa0000;
+      color: #fff;
+    }
+
+    .status-shipped {
+      background: #0066ff;
+      color: #fff;
+    }
+
+    select {
+      background: #121212;
+      color: #fff;
+      border: 2px solid #333;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9em;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #ff004f;
+      box-shadow: 0 0 10px rgba(255, 0, 79, 0.3);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #1a1a1a, #222);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      text-align: center;
+    }
+
+    .stat-card h4 {
+      margin: 0 0 10px 0;
+      color: #aaa;
+      font-size: 0.9em;
+      text-transform: uppercase;
+    }
+
+    .stat-card .value {
+      font-size: 2em;
+      font-weight: bold;
+      color: #ff004f;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #aaa;
+    }
+
+    .empty-state img {
+      width: 100px;
+      opacity: 0.5;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 0.85em;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="shortcut icon" type="imagex/png" href="../../imagens/logocyber.png">
+</head>
+<body>
+  <div class="wrap">
+    <div class="box" id="loginBox">
+      <h3>🔐 Login Admin</h3>
+      <div class="input-group">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="testeadmin@cyberstore.com" value="testeadmin@cyberstore.com">
+      </div>
+      <div class="input-group">
+        <label>Senha</label>
+        <input id="password" type="password" placeholder="testeadmin123" value="testeadmin123">
+      </div>
+      <div class="error-message" id="errorMsg"></div>
+      <button class="btn" id="loginBtn" onclick="adminLogin()">Entrar</button>
+      <a href="../../site.html" class="back-link">← Voltar para a loja</a>
+    </div>
+    <div class="box" id="panel" style="display:none">
+      <h3>📊 Painel de Pedidos</h3>
+      <div class="stats" id="stats"></div>
+      <div id="ordersContainer">
+        <table id="orders">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Produto</th>
+              <th>Preço</th>
+              <th>Método</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="emptyState" class="empty-state" style="display:none">
+          <img src="https://img.icons8.com/ios-filled/100/ffffff/box.png" alt="Sem pedidos">
+          <p>Nenhum pedido encontrado</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const apiBase = 'http://localhost:4000'
+
+    async function adminLogin() {
+      const email = document.getElementById('email').value.trim()
+      const password = document.getElementById('password').value
+      const errorMsg = document.getElementById('errorMsg')
+      const loginBtn = document.getElementById('loginBtn')
+
+      if (!email || !password) {
+        errorMsg.textContent = 'Por favor, preencha todos os campos'
+        errorMsg.classList.add('show')
+        return
+      }
+
+      loginBtn.disabled = true
+      loginBtn.classList.add('loading')
+      errorMsg.classList.remove('show')
+
+      try {
+        const r = await fetch(apiBase + '/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        })
+
+        const j = await r.json()
+
+        if (j.token) {
+          localStorage.setItem('adminToken', j.token)
+          document.getElementById('loginBox').style.display = 'none'
+          document.getElementById('panel').style.display = 'block'
+          loadOrders()
+        } else {
+          errorMsg.textContent = 'Credenciais inválidas. Verifique email e senha.'
+          errorMsg.classList.add('show')
+          document.getElementById('email').classList.add('error')
+          document.getElementById('password').classList.add('error')
+        }
+      } catch (e) {
+        errorMsg.textContent = 'Erro de conexão. Verifique se o servidor está rodando.'
+        errorMsg.classList.add('show')
+      } finally {
+        loginBtn.disabled = false
+        loginBtn.classList.remove('loading')
+      }
+    }
+
+    async function loadOrders() {
+      try {
+        const r = await fetch(apiBase + '/api/orders')
+        const rows = await r.json()
+        const tbody = document.querySelector('#orders tbody')
+        const emptyState = document.getElementById('emptyState')
+        const stats = document.getElementById('stats')
+
+        // Calcular estatísticas
+        const total = rows.length
+        const pending = rows.filter(o => o.status === 'pending').length
+        const paid = rows.filter(o => o.status === 'paid').length
+        const failed = rows.filter(o => o.status === 'failed').length
+
+        stats.innerHTML = `
+          <div class="stat-card">
+            <h4>Total de Pedidos</h4>
+            <div class="value">${total}</div>
+          </div>
+          <div class="stat-card">
+            <h4>Pendentes</h4>
+            <div class="value" style="color: #ffaa00;">${pending}</div>
+          </div>
+          <div class="stat-card">
+            <h4>Pagos</h4>
+            <div class="value" style="color: #00aa00;">${paid}</div>
+          </div>
+          <div class="stat-card">
+            <h4>Falhados</h4>
+            <div class="value" style="color: #aa0000;">${failed}</div>
+          </div>
+        `
+
+        if (rows.length === 0) {
+          tbody.innerHTML = ''
+          emptyState.style.display = 'block'
+          return
+        }
+
+        emptyState.style.display = 'none'
+        tbody.innerHTML = ''
+
+        rows.forEach(o => {
+          const tr = document.createElement('tr')
+          const statusClass = `status-${o.status}`
+          tr.innerHTML = `
+            <td><strong>#${o.id}</strong></td>
+            <td>${o.user_email}</td>
+            <td>${o.product.length > 50 ? o.product.substring(0, 50) + '...' : o.product}</td>
+            <td><strong>R$ ${parseFloat(o.price).toFixed(2)}</strong></td>
+            <td>${o.method.toUpperCase()}</td>
+            <td><span class="status-badge ${statusClass}">${o.status}</span></td>
+            <td>
+              <select onchange="updateStatus(${o.id}, this.value)" style="background: #121212; color: #fff;">
+                <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Pendente</option>
+                <option value="paid" ${o.status === 'paid' ? 'selected' : ''}>Pago</option>
+                <option value="failed" ${o.status === 'failed' ? 'selected' : ''}>Falhado</option>
+                <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Enviado</option>
+              </select>
+            </td>
+          `
+          tbody.appendChild(tr)
+        })
+      } catch (e) {
+        console.error('Erro ao carregar pedidos:', e)
+        alert('Erro ao carregar pedidos. Tente novamente.')
+      }
+    }
+
+    async function updateStatus(id, status) {
+      try {
+        const r = await fetch(apiBase + '/api/orders/' + id + '/status', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        })
+
+        const j = await r.json()
+
+        if (j.ok) {
+          loadOrders()
+        } else {
+          alert('Erro ao atualizar status')
+        }
+      } catch (e) {
+        alert('Erro de conexão. Tente novamente.')
+      }
+    }
+
+    // Permitir login com Enter
+    document.getElementById('password').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        adminLogin()
+      }
+    })
+  </script>
+</body>
+</html>

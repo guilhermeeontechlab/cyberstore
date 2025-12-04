@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberStore</title>
+  <link rel="shortcut icon" type="imagex/png" href="./imagens/logocyber.png">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111, #1a1a1a);
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 3px solid #ff004f;
+      box-shadow: 0 4px 20px rgba(255, 0, 79, 0.2);
+      animation: fadeInDown 0.6s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.8em;
+      color: #ff004f;
+      text-shadow: 0 0 20px rgba(255, 0, 79, 0.5);
+      letter-spacing: 2px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 20px rgba(255, 0, 79, 0.5);
+      }
+      to {
+        text-shadow: 0 0 30px rgba(255, 0, 79, 0.8), 0 0 40px rgba(255, 0, 79, 0.4);
+      }
+    }
+
+    nav {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: all 0.3s;
+      position: relative;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      color: #ff004f;
+      transform: translateY(-2px);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #ff004f;
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+
+    .grid-ofertas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      padding: 40px 20px;
+    }
+
+    .grid-card {
+      background: linear-gradient(135deg, #111, #1a1a1a);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 250px;
+      box-shadow: 0 0 20px rgba(255, 0, 79, 0.2);
+      transition: all 0.3s ease-in-out;
+      border: 1px solid rgba(255, 0, 79, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grid-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 0, 79, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .grid-card:hover::before {
+      left: 100%;
+    }
+
+    .grid-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 40px rgba(255, 0, 79, 0.4);
+      border-color: rgba(255, 0, 79, 0.3);
+    }
+
+    .grid-card h3 {
+      color: #fff;
+      font-size: 1.4em;
+      margin: 20px 0;
+    }
+
+    .grid-card span {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .grid-card .btn {
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 0, 79, 0.3);
+    }
+
+    .grid-card .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 79, 0.5);
+      background: linear-gradient(135deg, #ff3366, #ff6699);
+    }
+
+    .grid-card .btn:active {
+      transform: translateY(0);
+    }
+
+    .grid-card img {
+      max-width: 100%;
+      height: 100px;
+      object-fit: contain;
+      filter: brightness(0.9);
+    }
+
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: linear-gradient(135deg, #1a1a1a, #222);
+      margin: 20px auto;
+      padding: 30px;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(255, 0, 79, 0.3);
+      border: 1px solid rgba(255, 0, 79, 0.1);
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(255, 0, 79, 0.4);
+    }
+
+    .card h2 {
+      color: #ff004f;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(255, 0, 79, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 79, 0.5);
+      background: linear-gradient(135deg, #ff3366, #ff6699);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .reviews-section {
+      background-color: #0f0f0f;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .reviews-section h2 {
+      color: #fff;
+      font-size: 2em;
+      margin-bottom: 40px;
+    }
+
+    .reviews-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .review-card {
+      background: linear-gradient(135deg, #1a1a1a, #222);
+      border-radius: 15px;
+      padding: 25px;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(255, 0, 79, 0.2);
+      text-align: left;
+      border: 1px solid rgba(255, 0, 79, 0.1);
+      transition: all 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255, 0, 79, 0.4);
+      border-color: rgba(255, 0, 79, 0.3);
+    }
+
+    .review-card p {
+      margin: 0 0 10px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .review-author img {
+      width: 30px;
+      margin-right: 10px;
+    }
+
+    .stats {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+      padding: 25px;
+      border-radius: 15px;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 20px rgba(255, 0, 79, 0.4);
+      transition: all 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-box:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 30px rgba(255, 0, 79, 0.6);
+    }
+
+    #chatButton {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 0, 79, 0.4);
+      z-index: 998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 20px rgba(255, 0, 79, 0.4);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 30px rgba(255, 0, 79, 0.6);
+      }
+    }
+
+    #chatButton:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(255, 0, 79, 0.6);
+    }
+
+    #chatButton.close {
+      background: linear-gradient(135deg, #333, #555);
+    }
+
+    #chatPopup {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background-color: #1a1a1a;
+      width: 350px;
+      height: 500px;
+      border: 2px solid #ff004f;
+      border-radius: 15px;
+      overflow: hidden;
+      z-index: 999;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #chatHeader {
+      background-color: #ff004f;
+      padding: 10px 15px;
+      color: white;
+      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    #chatHeader button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    #chatHeader button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    #chatBody {
+      padding: 10px;
+      height: 320px;
+      overflow-y: auto;
+      background-color: #121212;
+    }
+
+    #chatInput {
+      width: 100%;
+      border: none;
+      padding: 10px;
+      box-sizing: border-box;
+      background: #222;
+      color: #fff;
+    }
+
+    #chatBody button {
+      background: #ff004f;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 3px;
+      font-size: 0.9em;
+    }
+
+    #chatBody button:hover {
+      background: #ff3366;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      max-width: 90%;
+      box-shadow: 0 0 30px rgba(255, 0, 79, 0.5);
+      animation: slideUp 0.3s;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-content {
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      color: #aaa;
+      font-size: 24px;
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: #333;
+      color: #ff004f;
+      transform: rotate(90deg);
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+      margin-bottom: 25px;
+      color: #ff004f;
+      text-align: center;
+      font-size: 1.8em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      margin: 0;
+      border-radius: 8px;
+      border: 2px solid #333;
+      background: #121212;
+      color: #fff;
+      box-sizing: border-box;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .modal-content input:focus {
+      outline: none;
+      border-color: #ff004f;
+      box-shadow: 0 0 10px rgba(255, 0, 79, 0.3);
+    }
+
+    .modal-content input.error {
+      border-color: #ff004f;
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .modal-content input.success {
+      border-color: #00aa00;
+    }
+
+    .error-message {
+      color: #ff004f;
+      font-size: 0.8em;
+      margin-top: 5px;
+      margin-bottom: 0;
+      display: none;
+      padding-left: 5px;
+    }
+
+    .success-message {
+      color: #00aa00;
+      font-size: 0.8em;
+      margin-top: 5px;
+      display: none;
+      padding-left: 5px;
+    }
+
+    .password-strength {
+      margin-top: 5px;
+      height: 3px;
+      background: #333;
+      border-radius: 2px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .password-strength-bar {
+      height: 100%;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .password-strength.weak .password-strength-bar {
+      width: 33%;
+      background: #ff004f;
+    }
+
+    .password-strength.medium .password-strength-bar {
+      width: 66%;
+      background: #ffaa00;
+    }
+
+    .password-strength.strong .password-strength-bar {
+      width: 100%;
+      background: #00aa00;
+    }
+
+    .modal-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+
+    .modal-footer a {
+      color: #ff004f;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .modal-footer a:hover {
+      color: #ff3366;
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #ff004f, #ff3366);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 0, 79, 0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-submit.loading::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 50%;
+      left: 50%;
+      margin-left: -10px;
+      margin-top: -10px;
+      border: 2px solid #fff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .divider {
+      margin: 20px 0;
+      text-align: center;
+      position: relative;
+      color: #666;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: #333;
+    }
+
+    .divider::before {
+      left: 0;
+    }
+
+    .divider::after {
+      right: 0;
+    }
+
+    #cartModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+      animation: fadeIn 0.3s;
+    }
+
+    #cartModal .modal-content {
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      background: #121212;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #333;
+      transition: all 0.3s;
+    }
+
+    .cart-item:hover {
+      border-color: #ff004f;
+      box-shadow: 0 0 10px rgba(255, 0, 79, 0.3);
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      margin: 0 0 5px 0;
+      color: #fff;
+      font-size: 1.1em;
+    }
+
+    .cart-item-info p {
+      margin: 0;
+      color: #aaa;
+      font-size: 0.9em;
+    }
+
+    .cart-item-price {
+      color: #ff004f;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin: 0 15px;
+    }
+
+    .cart-item-remove {
+      background: #333;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .cart-item-remove:hover {
+      background: #ff004f;
+    }
+
+    .cart-total {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 2px solid #ff004f;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .cart-total-row.final {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #ff004f;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid #333;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 40px;
+      color: #aaa;
+    }
+
+    .cart-empty img {
+      width: 100px;
+      opacity: 0.5;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #0b0b0b, #111);
+      text-align: center;
+      padding: 40px 10px;
+      font-size: 0.9em;
+      color: #aaa;
+      border-top: 2px solid rgba(255, 0, 79, 0.2);
+      margin-top: 60px;
+    }
+
+    .payment-icons img {
+      width: 50px;
+      margin: 5px;
+      filter: brightness(0.8);
+    }
+
+    .footer-links {
+      margin-top: 15px;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; max-width: 1200px; margin: auto;">
+      <img src="./imagens/logocyber.png" width="80">
+    
+      <a href="#" onclick="openCart(); return false;" style="margin-left: auto; text-decoration: none; color: white; position: relative; cursor: pointer;">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/shopping-cart.png" alt="Carrinho" style="vertical-align: middle;">
+        <span id="cartBadge" style="position: absolute; top: -8px; right: -8px; background: #ff004f; color: white; border-radius: 50%; width: 20px; height: 20px; display: none; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+      </a>
+    </div>
+    
+    <h1>CyberStore</h1>
+    <nav>
+      <a href="#vp">Valorant Points</a>
+      <a href="#assinaturas">Assinaturas</a>
+      <a href="#contas">Contas</a>
+      <a href="#contato">Contato</a>
+      <a href="#" onclick="openLogin()">Entrar</a>
+      <a href="#" onclick="openRegister()">Cadastrar</a>
+      <a href="./paginas/painel-admin/index.html">Admin</a>
+    </nav>
+    <div class="grid-ofertas">
+      <div class="grid-card">
+        <img src="https://i.imgur.com/XsEPZDW.png" alt="Assinaturas">
+        <h3>ASSINATURAS</h3> 
+        <a href="#assinaturas" class="btn">Ver agora</a>
+      </div>
+      <div class="grid-card">
+        <img src="https://i.imgur.com/LwrTkHT.png" alt="Contas">
+        <h3>CONTAS</h3>
+        <a href="#contas" class="btn">Ver agora</a>
+      </div> 
+      <div class="grid-card">
+        <img src="https://i.imgur.com/5A8jAdz.png" alt="Valorant Points">
+        <h3>VALORANT POINTS</h3>
+        <a href="#vp" class="btn">Ver agora</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="reviews-section">
+    <h2>O que dizem sobre a gente</h2>
+    <div class="reviews-container">
+      <div class="review-card">
+        <p>CyberStore é top demais, sempre ajudam no suporte. Recomendo 100%!</p>
+        <div class="review-author"><img src="imagens/usuario.png"><strong>Dedé</strong></div>
+      </div>
+      <div class="review-card">
+        <p>Melhor loja que já comprei! Atendimento impecável e produtos funcionam mesmo.</p>
+        <div class="review-author"><img src="imagens/usuario.png"><strong>Junior</strong></div>
+      </div>
+      <div class="review-card">
+        <p>Me responderam no chat em 2 minutos e resolveram tudo, incrível!</p>
+        <div class="review-author"><img src="imagens/usuario.png"><strong>Astolfo</strong></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-box">+7.000 Clientes Satisfeitos</div>
+      <div class="stat-box">+120 Produtos no Catálogo</div>
+      <div class="stat-box">+4 Anos de Experiência</div>
+    </div>
+  </section>
+
+  <!-- Seção de Contas -->
+  <section class="section" id="contas">
+    <h2 style="color: #ff004f; margin-bottom: 30px;">Contas à Venda</h2>
+    <div class="grid-ofertas">
+      <div class="grid-card">
+        <img src="imagens/primebasico.jpg" alt="Prime Básico">
+        <h3>Prime Básico</h3>
+        <span>R$40,00</span>
+        <a href="#" class="btn" onclick="addToCart('Prime Básico', 40)">Adicionar ao carrinho</a>
+      </div>
+
+      <div class="grid-card">
+        <img src="imagens/image-lealdade.png" alt="Prime + Lealdade">
+        <h3>Prime + Lealdade</h3>
+        <span>R$60,00</span>
+        <a href="#" class="btn" onclick="addToCart('Prime + Lealdade', 60)">Adicionar ao carrinho</a>
+      </div>
+
+      <div class="grid-card">
+        <img src="imagens/imageleal5y.png" alt="Prime + Lealdade + 5y">
+        <h3>Prime + Lealdade + 5y</h3>
+        <span>R$90,00</span>
+        <a href="#" class="btn" onclick="addToCart('Prime + Lealdade + 5y', 90)">Adicionar ao carrinho</a>
+      </div>
+
+      <div class="grid-card">
+        <img src="imagens/image15y.png" alt="Prime + Lealdade + 5y + 10y">
+        <h3>Prime + Lealdade + 5y + 10y</h3>
+        <span>R$120,00</span>
+        <a href="#" class="btn" onclick="addToCart('Prime + Lealdade + 5y + 10y', 120)">Adicionar ao carrinho</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Assinaturas -->
+  <section class="section" id="assinaturas">
+    <h2 style="color: #ff004f; margin-bottom: 30px;">Assinaturas CS2 (Cheats)</h2>
+    <div class="grid-ofertas">
+      <div class="grid-card">
+        <img src="imagens/image-memesense.png" alt="Memesense 14 dias">
+        <h3>MEMESENSE - 14 DIAS</h3>
+        <span>R$16,00</span>
+        <a href="#" class="btn" onclick="addToCart('MEMESENSE - 14 DIAS', 16)">Adicionar ao carrinho</a>
+      </div>
+
+      <div class="grid-card">
+        <img src="imagens/image-memesense.png" alt="Memesense 31 dias">
+        <h3>MEMESENSE - 31 DIAS</h3>
+        <span>R$25,00</span>
+        <a href="#" class="btn" onclick="addToCart('MEMESENSE - 31 DIAS', 25)">Adicionar ao carrinho</a>
+      </div>
+
+      <div class="grid-card">
+        <img src="imagens/image-memesense.png" alt="Memesense Lifetime">
+        <h3>MEMESENSE - LIFETIME</h3>
+        <span>R$239,00</span>
+        <a href="#" class="btn" onclick="addToCart('MEMESENSE - LIFETIME', 239)">Adicionar ao carrinho</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contato">
+    <div class="card">
+      <h2>Atendimento</h2>
+      <p>Use o botão de chat no canto inferior direito para falar com nosso bot.</p>
+    </div>
+  </section>
+
+  <button id="chatButton" onclick="toggleChat()" title="Abrir Chat">💬</button>
+  <div id="chatPopup">
+    <div id="chatHeader">
+      <span>Cyberzinho</span>
+      <button onclick="toggleChat()" title="Fechar">×</button>
+    </div>
+    <div id="chatBody"></div>
+    <input type="text" id="chatInput" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter') sendMessage()">
+  </div>
+
+  <footer>
+    <div>
+      <img src="imagens/logocyber.png" alt="CyberStore Logo" style="height: 40px;">
+    </div>
+    <div class="payment-icons">
+      <img src="https://img.icons8.com/color/48/stripe.png" alt="Stripe">
+      <img src="https://img.icons8.com/ios-filled/50/apple-pay.png" alt="Apple Pay">
+      <img src="https://img.icons8.com/color/48/google-pay-india.png" alt="Google Pay">
+      <img src="https://img.icons8.com/color/48/mastercard-logo.png" alt="Mastercard">
+      <img src="https://img.icons8.com/color/48/visa.png" alt="Visa">
+      <img src="https://img.icons8.com/color/48/pix.png" alt="Pix">
+    </div>
+    <div class="footer-links">
+      <a href="#">HOME</a>
+      <a href="#">LOJA</a>
+      <a href="#">REPUTAÇÃO</a>
+      <a href="#">CARRINHO</a>
+      <a href="#" onclick="abrirTermos()">TERMOS DE USO</a>
+      <a href="#">WHATSAPP</a>
+      <a href="#">DISCORD</a>
+    </div>
+    <p style="margin-top: 15px;">Copyright 2025 © CyberStore</p>
+  </footer>
+
+  <div id="loginModal" class="modal" onclick="if(event.target.id==='loginModal') closeModal('loginModal')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('loginModal')" title="Fechar">×</button>
+      <h3>🔐 Entrar</h3>
+      <div class="input-group">
+        <span class="input-icon">📧</span>
+        <input id="loginEmail" type="email" placeholder="Seu email" oninput="validateEmail(this)">
+    </div>
+      <div class="error-message" id="loginEmailError">Email inválido</div>
+      <div class="input-group">
+        <span class="input-icon">🔒</span>
+        <input id="loginPassword" type="password" placeholder="Sua senha" onkeydown="if(event.key==='Enter') doLogin()">
+  </div>
+      <div class="error-message" id="loginError"></div>
+      <button class="btn-submit" id="loginBtn" onclick="doLogin()">Entrar</button>
+      <div class="modal-footer">
+        Não tem conta? <a href="#" onclick="closeModal('loginModal'); setTimeout(()=>openRegister(), 300);">Cadastre-se aqui</a>
+      </div>
+    </div>
+  </div>
+  <div id="registerModal" class="modal" onclick="if(event.target.id==='registerModal') closeModal('registerModal')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('registerModal')" title="Fechar">×</button>
+      <h3>✨ Cadastrar</h3>
+      <div class="input-group">
+        <span class="input-icon">👤</span>
+        <input id="regName" type="text" placeholder="Seu nome completo" oninput="validateName(this)">
+      </div>
+      <div class="error-message" id="regNameError">Nome deve ter pelo menos 3 caracteres</div>
+      <div class="input-group">
+        <span class="input-icon">📧</span>
+        <input id="regEmail" type="email" placeholder="Seu email" oninput="validateEmail(this)">
+      </div>
+      <div class="error-message" id="regEmailError">Email inválido</div>
+      <div class="input-group">
+        <span class="input-icon">🔒</span>
+        <input id="regPassword" type="password" placeholder="Sua senha (mínimo 6 caracteres)" oninput="validatePassword(this)" onkeydown="if(event.key==='Enter') doRegister()">
+        <div class="password-strength" id="passwordStrength">
+          <div class="password-strength-bar"></div>
+        </div>
+      </div>
+      <div class="error-message" id="regPasswordError">Senha deve ter pelo menos 6 caracteres</div>
+      <div class="error-message" id="registerError"></div>
+      <button class="btn-submit" id="registerBtn" onclick="doRegister()">Criar Conta</button>
+      <div class="modal-footer">
+        Já tem conta? <a href="#" onclick="closeModal('registerModal'); setTimeout(()=>openLogin(), 300);">Faça login aqui</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal do Carrinho -->
+  <div id="cartModal" class="modal" onclick="if(event.target.id==='cartModal') closeCart()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCart()" title="Fechar">×</button>
+      <h3 style="margin-top: 0; color: #ff004f; text-align: center; margin-bottom: 25px;">🛒 Meu Carrinho</h3>
+      <div id="cartItems"></div>
+      <div id="cartTotal" style="display: none;"></div>
+      <div id="cartEmpty" class="cart-empty">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/shopping-cart.png" alt="Carrinho vazio">
+        <p>Seu carrinho está vazio</p>
+        <p style="font-size: 0.9em; color: #666;">Adicione produtos para começar suas compras!</p>
+      </div>
+      <div id="cartActions" style="display: none; margin-top: 20px;">
+        <button class="btn-submit" onclick="proceedToCheckout()">💳 Finalizar Compra</button>
+        <button class="btn" onclick="clearCart()" style="width: 100%; margin-top: 10px; background: #333;">Limpar Carrinho</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const apiBase = 'http://localhost:4000'
+    window.onload = () => {
+      mostrarOpcoesIniciais();
+      updateCartBadge();
+    };
+  
+    let estadoChat = '';
+    let produtoSelecionado = '';
+    let precoSelecionado = 0;
+    let emailCompra = '';
+
+    function openLogin(){const m=document.getElementById('loginModal');m.style.display='flex'}
+    function openRegister(){const m=document.getElementById('registerModal');m.style.display='flex'}
+    function closeModal(id){document.getElementById(id).style.display='none'; clearErrors(id)}
+
+    function validateEmail(input) {
+      const email = input.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const errorId = input.id === 'loginEmail' ? 'loginEmailError' : 'regEmailError';
+      const errorEl = document.getElementById(errorId);
+      
+      if (email && !emailRegex.test(email)) {
+        input.classList.add('error');
+        input.classList.remove('success');
+        errorEl.style.display = 'block';
+        return false;
+      } else if (email) {
+        input.classList.remove('error');
+        input.classList.add('success');
+        errorEl.style.display = 'none';
+        return true;
+      } else {
+        input.classList.remove('error', 'success');
+        errorEl.style.display = 'none';
+        return false;
+      }
+    }
+
+    function validateName(input) {
+      const name = input.value.trim();
+      const errorEl = document.getElementById('regNameError');
+      
+      if (name && name.length < 3) {
+        input.classList.add('error');
+        input.classList.remove('success');
+        errorEl.style.display = 'block';
+        return false;
+      } else if (name) {
+        input.classList.remove('error');
+        input.classList.add('success');
+        errorEl.style.display = 'none';
+        return true;
+      } else {
+        input.classList.remove('error', 'success');
+        errorEl.style.display = 'none';
+        return false;
+      }
+    }
+
+    function validatePassword(input) {
+      const password = input.value;
+      const errorEl = document.getElementById('regPasswordError');
+      const strengthEl = document.getElementById('passwordStrength');
+      
+      if (password && password.length < 6) {
+        input.classList.add('error');
+        input.classList.remove('success');
+        errorEl.style.display = 'block';
+        strengthEl.style.display = 'none';
+        return false;
+      } else if (password) {
+        input.classList.remove('error');
+        input.classList.add('success');
+        errorEl.style.display = 'none';
+        
+        // Mostrar força da senha
+        strengthEl.style.display = 'block';
+        strengthEl.classList.remove('weak', 'medium', 'strong');
+        if (password.length < 8) {
+          strengthEl.classList.add('weak');
+        } else if (password.length < 12) {
+          strengthEl.classList.add('medium');
+        } else {
+          strengthEl.classList.add('strong');
+        }
+        return true;
+      } else {
+        input.classList.remove('error', 'success');
+        errorEl.style.display = 'none';
+        strengthEl.style.display = 'none';
+        return false;
+      }
+    }
+
+    function clearErrors(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+      modal.querySelectorAll('input').forEach(el => {
+        el.classList.remove('error', 'success');
+        el.value = '';
+      });
+      const strengthEl = document.getElementById('passwordStrength');
+      if (strengthEl) strengthEl.style.display = 'none';
+      
+      // Resetar botões
+      const btn = modal.querySelector('.btn-submit');
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        if (modalId === 'loginModal') {
+          btn.textContent = 'Entrar';
+        } else {
+          btn.textContent = 'Criar Conta';
+        }
+        btn.style.background = 'linear-gradient(135deg, #ff004f, #ff3366)';
+      }
+    }
+
+    async function doRegister(){
+      const name=document.getElementById('regName').value.trim()
+      const email=document.getElementById('regEmail').value.trim()
+      const password=document.getElementById('regPassword').value
+      const errorEl = document.getElementById('registerError');
+      const btn = document.getElementById('registerBtn');
+      
+      if(!name || name.length < 3) {
+        document.getElementById('regNameError').style.display = 'block';
+        document.getElementById('regName').classList.add('error');
+        return;
+      }
+      if(!validateEmail(document.getElementById('regEmail'))) return;
+      if(!validatePassword(document.getElementById('regPassword'))) return;
+
+      btn.disabled = true;
+      btn.classList.add('loading');
+      btn.textContent = '';
+      errorEl.style.display = 'none';
+
+      try {
+      const r=await fetch(apiBase+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password})})
+      const j=await r.json()
+        if(j.token){
+          localStorage.setItem('token',j.token);
+          localStorage.setItem('userEmail',j.email);
+          
+          // Feedback de sucesso
+          btn.classList.remove('loading');
+          btn.textContent = '✓ Cadastro realizado!';
+          btn.style.background = 'linear-gradient(135deg, #00aa00, #00cc00)';
+          
+          setTimeout(() => {
+            closeModal('registerModal');
+            btn.disabled = false;
+            btn.textContent = 'Criar Conta';
+            btn.style.background = 'linear-gradient(135deg, #ff004f, #ff3366)';
+          }, 1500);
+        } else {
+          btn.classList.remove('loading');
+          btn.textContent = 'Criar Conta';
+          btn.disabled = false;
+          errorEl.textContent = j.error === 'email_existente' ? 'Este email já está cadastrado' : 'Erro ao cadastrar';
+          errorEl.style.display = 'block';
+        }
+      } catch(e) {
+        btn.classList.remove('loading');
+        btn.textContent = 'Criar Conta';
+        btn.disabled = false;
+        errorEl.textContent = 'Erro de conexão. Tente novamente.';
+        errorEl.style.display = 'block';
+      }
+    }
+
+    async function doLogin(){
+      const email=document.getElementById('loginEmail').value.trim()
+      const password=document.getElementById('loginPassword').value
+      const errorEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+      
+      if(!validateEmail(document.getElementById('loginEmail'))) return;
+      if(!password) {
+        errorEl.textContent = 'Senha é obrigatória';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('loading');
+      btn.textContent = '';
+      errorEl.style.display = 'none';
+
+      try {
+      const r=await fetch(apiBase+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})})
+      const j=await r.json()
+        if(j.token){
+          localStorage.setItem('token',j.token);
+          localStorage.setItem('userEmail',j.email);
+          
+          // Feedback de sucesso
+          btn.classList.remove('loading');
+          btn.textContent = '✓ Login realizado!';
+          btn.style.background = 'linear-gradient(135deg, #00aa00, #00cc00)';
+          
+          setTimeout(() => {
+            closeModal('loginModal');
+            btn.disabled = false;
+            btn.textContent = 'Entrar';
+            btn.style.background = 'linear-gradient(135deg, #ff004f, #ff3366)';
+          }, 1500);
+        } else {
+          btn.classList.remove('loading');
+          btn.textContent = 'Entrar';
+          btn.disabled = false;
+          errorEl.textContent = 'Credenciais inválidas';
+          errorEl.style.display = 'block';
+          document.getElementById('loginPassword').classList.add('error');
+        }
+      } catch(e) {
+        btn.classList.remove('loading');
+        btn.textContent = 'Entrar';
+        btn.disabled = false;
+        errorEl.textContent = 'Erro de conexão. Tente novamente.';
+        errorEl.style.display = 'block';
+      }
+    }
+    // Sistema de Carrinho
+    function getCart() {
+      const cart = localStorage.getItem('cart');
+      return cart ? JSON.parse(cart) : [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartBadge();
+      if (document.getElementById('cartModal').style.display === 'flex') {
+        renderCart();
+      }
+    }
+
+    function updateCartBadge() {
+      const cart = getCart();
+      const badge = document.getElementById('cartBadge');
+      if (badge) {
+        if (cart.length > 0) {
+          badge.textContent = cart.length;
+          badge.style.display = 'flex';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+    }
+
+    function addToCart(product, price) {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Você precisa estar logado para adicionar produtos ao carrinho!');
+        openLogin();
+        return;
+      }
+
+      const cart = getCart();
+      const existingItem = cart.find(item => item.product === product);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          id: Date.now(),
+          product: product,
+          price: price,
+          quantity: 1
+        });
+      }
+
+      saveCart(cart);
+      
+      // Feedback visual
+      const btn = event.target;
+      const originalText = btn.textContent;
+      btn.textContent = '✓ Adicionado!';
+      btn.style.background = '#00aa00';
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+      }, 1500);
+    }
+
+    function removeFromCart(id) {
+      const cart = getCart();
+      const newCart = cart.filter(item => item.id !== id);
+      saveCart(newCart);
+    }
+
+    function clearCart() {
+      if (confirm('Tem certeza que deseja limpar o carrinho?')) {
+        localStorage.removeItem('cart');
+        saveCart([]);
+      }
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const cartEmpty = document.getElementById('cartEmpty');
+      const cartActions = document.getElementById('cartActions');
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '';
+        cartTotal.style.display = 'none';
+        cartEmpty.style.display = 'block';
+        cartActions.style.display = 'none';
+        return;
+      }
+
+      cartEmpty.style.display = 'none';
+      cartTotal.style.display = 'block';
+      cartActions.style.display = 'block';
+
+      let html = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        html += `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${item.product}</h4>
+              <p>Quantidade: ${item.quantity} × R$ ${item.price.toFixed(2)}</p>
+            </div>
+            <div class="cart-item-price">R$ ${itemTotal.toFixed(2)}</div>
+            <button class="cart-item-remove" onclick="removeFromCart(${item.id})" title="Remover">🗑️</button>
+          </div>
+        `;
+      });
+
+      cartItems.innerHTML = html;
+
+      cartTotal.innerHTML = `
+        <div class="cart-total">
+          <div class="cart-total-row">
+            <span>Subtotal:</span>
+            <span>R$ ${total.toFixed(2)}</span>
+          </div>
+          <div class="cart-total-row">
+            <span>Taxa de serviço:</span>
+            <span>R$ 0,00</span>
+          </div>
+          <div class="cart-total-row final">
+            <span>Total:</span>
+            <span>R$ ${total.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openCart() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Você precisa estar logado para ver o carrinho!');
+        openLogin();
+        return;
+      }
+
+      renderCart();
+      document.getElementById('cartModal').style.display = 'flex';
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').style.display = 'none';
+    }
+
+    async function proceedToCheckout() {
+      const token = localStorage.getItem('token');
+      const email = localStorage.getItem('userEmail');
+      
+      if (!token || !email) {
+        alert('Você precisa estar logado para finalizar a compra!');
+        closeCart();
+        openLogin();
+        return;
+      }
+
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+      }
+
+      // Criar modal de seleção de pagamento
+      const selectedMethod = await new Promise((resolve) => {
+        const methodModal = document.createElement('div');
+        methodModal.className = 'modal';
+        methodModal.style.display = 'flex';
+        methodModal.style.zIndex = '1002';
+        methodModal.onclick = (e) => {
+          if (e.target === methodModal) {
+            methodModal.remove();
+            resolve(null);
+          }
+        };
+        
+        methodModal.innerHTML = `
+          <div class="modal-content" style="width: 400px;">
+            <button class="modal-close" onclick="this.closest('.modal').remove()" title="Fechar">×</button>
+            <h3 style="margin-top: 0; color: #ff004f; text-align: center;">💳 Forma de Pagamento</h3>
+            <p style="text-align: center; color: #aaa; margin-bottom: 20px;">Escolha como deseja pagar:</p>
+            <button class="btn-submit" id="payPix" style="margin-bottom: 10px;">💳 PIX</button>
+            <button class="btn-submit" id="payCard" style="margin-bottom: 10px; background: linear-gradient(135deg, #333, #555);">💳 Cartão de Crédito</button>
+            <button class="btn-submit" id="payKey" style="background: linear-gradient(135deg, #333, #555);">🎁 Chave Promoção</button>
+          </div>
+        `;
+        
+        document.body.appendChild(methodModal);
+        
+        document.getElementById('payPix').onclick = () => { methodModal.remove(); resolve('pix'); };
+        document.getElementById('payCard').onclick = () => { methodModal.remove(); resolve('cartao'); };
+        document.getElementById('payKey').onclick = () => { methodModal.remove(); resolve('chave'); };
+      });
+
+      if (!selectedMethod) {
+        return;
+      }
+
+      // Criar pedido único com todos os itens
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const productsList = cart.map(item => `${item.product} (x${item.quantity})`).join(', ');
+
+      try {
+        const r = await fetch(apiBase + '/api/purchase/init', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            product: `Carrinho: ${productsList}`,
+            price: total,
+            method: selectedMethod
+          })
+        });
+
+        const j = await r.json();
+
+        if (j.orderId) {
+          // Limpar carrinho após criar pedido
+          localStorage.removeItem('cart');
+          saveCart([]);
+          closeCart();
+          
+          // Redirecionar para pagamento
+          window.location.href = './paginas/banco-ficiticio/index.html?orderId=' + j.orderId;
+        } else {
+          alert('Erro ao processar compra. Tente novamente.');
+        }
+      } catch (e) {
+        alert('Erro de conexão. Verifique sua internet e tente novamente.');
+      }
+    }
+
+    async function initPurchase(product,price,method){
+      const email=localStorage.getItem('userEmail')||prompt('Informe seu email')
+      if(!email)return
+      const r=await fetch(apiBase+'/api/purchase/init',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,product,price,method})})
+      const j=await r.json()
+      if(j.orderId){window.location.href='./paginas/banco-ficiticio/index.html?orderId='+j.orderId}
+      else alert('Falha ao iniciar compra')
+    }
+  
+    function toggleChat() {
+      const chat = document.getElementById('chatPopup');
+      const button = document.getElementById('chatButton');
+      const isOpen = chat.style.display === 'block';
+      
+      if (isOpen) {
+        chat.style.display = 'none';
+        button.textContent = '💬';
+        button.classList.remove('close');
+      } else {
+        chat.style.display = 'block';
+        button.textContent = '×';
+        button.classList.add('close');
+        if (document.getElementById('chatBody').innerHTML === '') {
+          mostrarOpcoesIniciais();
+        }
+      }
+    }
+  
+    function mostrarOpcoesIniciais() {
+      const chatBody = document.getElementById('chatBody');
+      chatBody.innerHTML += `
+        <div style="margin-bottom: 10px; text-align: left;">
+          <div style="display: inline-block; background-color: #333; padding: 10px; border-radius: 10px; color: white; max-width: 80%;">
+            👋 Olá! Como posso te ajudar?<br><br>
+            <button onclick="responderOpcao('1')">1 - Ver Contas</button><br>
+            <button onclick="responderOpcao('2')">2 - Cheats CS2</button><br>
+            <button onclick="responderOpcao('3')">3 - Valorant Points</button><br>
+            <button onclick="responderOpcao('4')">4 - Suporte</button>
+          </div>
+        </div>`;
+    }
+  
+    const produtos = {
+      contas: [
+        {nome: 'Prime Básico', preco: 40},
+        {nome: 'Prime + Lealdade', preco: 60},
+        {nome: 'Prime + Lealdade + 5y', preco: 90},
+        {nome: 'Prime + Lealdade + 5y + 10y', preco: 120}
+      ],
+      assinaturas: [
+        {nome: 'MEMESENSE - 14 DIAS', preco: 16},
+        {nome: 'MEMESENSE - 31 DIAS', preco: 25},
+        {nome: 'MEMESENSE - LIFETIME', preco: 239}
+      ],
+      vp: [
+        {nome: '1000 VP', preco: 50},
+        {nome: '2000 VP', preco: 90},
+        {nome: '5000 VP', preco: 200},
+        {nome: '10000 VP', preco: 380}
+      ]
+    };
+  
+    function responderOpcao(opcao) {
+      const chatBody = document.getElementById('chatBody');
+  
+      if (estadoChat === 'aguardando_email') {
+        const email = opcao.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          botMsg('❌ Email inválido. Por favor, digite um email válido:');
+          return;
+        }
+        emailCompra = email;
+        userMsg(email);
+        estadoChat = 'pagamento';
+        botMsg(`💳 Selecione a forma de pagamento:<br>
+          <button onclick="selecionarPagamento('pix')">PIX</button>
+          <button onclick="selecionarPagamento('cartao')">Cartão</button>
+          <button onclick="selecionarPagamento('chave')">Chave Promoção</button>`);
+        return;
+      }
+  
+      if (estadoChat === 'pagamento') {
+        return;
+      }
+  
+      switch (opcao) {
+        case '1':
+          userMsg('1 - Ver Contas');
+          estadoChat = 'escolhendo_conta';
+          botMsg(`🎮 Selecione uma conta:<br>
+          <button onclick="selecionarProduto('Prime Básico', 40, 'contas')">Prime Básico - R$40,00</button><br>
+          <button onclick="selecionarProduto('Prime + Lealdade', 60, 'contas')">Prime + Lealdade - R$60,00</button><br>
+          <button onclick="selecionarProduto('Prime + Lealdade + 5y', 90, 'contas')">Prime + Lealdade + 5y - R$90,00</button><br>
+          <button onclick="selecionarProduto('Prime + Lealdade + 5y + 10y', 120, 'contas')">Prime + Lealdade + 5y + 10y - R$120,00</button>`);
+          break;
+  
+        case '2':
+          userMsg('2 - Cheats CS2');
+          estadoChat = 'escolhendo_assinatura';
+          botMsg(`🧠 Selecione uma assinatura:<br>
+          <button onclick="selecionarProduto('MEMESENSE - 14 DIAS', 16, 'assinaturas')">MEMESENSE - 14 DIAS - R$16,00</button><br>
+          <button onclick="selecionarProduto('MEMESENSE - 31 DIAS', 25, 'assinaturas')">MEMESENSE - 31 DIAS - R$25,00</button><br>
+          <button onclick="selecionarProduto('MEMESENSE - LIFETIME', 239, 'assinaturas')">MEMESENSE - LIFETIME - R$239,00</button>`);
+          break;
+  
+        case '3':
+          userMsg('3 - Valorant Points');
+          estadoChat = 'escolhendo_vp';
+          botMsg(`🎯 Selecione a quantidade de VP:<br>
+          <button onclick="selecionarProduto('1000 VP', 50, 'vp')">1000 VP - R$50,00</button><br>
+          <button onclick="selecionarProduto('2000 VP', 90, 'vp')">2000 VP - R$90,00</button><br>
+          <button onclick="selecionarProduto('5000 VP', 200, 'vp')">5000 VP - R$200,00</button><br>
+          <button onclick="selecionarProduto('10000 VP', 380, 'vp')">10000 VP - R$380,00</button>`);
+          break;
+  
+        case '4':
+          userMsg('4 - Suporte');
+          botMsg('👨‍💻 Acesse nosso Discord para atendimento: https://discord.gg/jb4xdM27');
+          break;
+  
+        default:
+          userMsg(opcao);
+          botMsg('❌ Opção inválida. Tente novamente.');
+      }
+    }
+  
+    function selecionarProduto(nome, preco, categoria) {
+      produtoSelecionado = nome;
+      precoSelecionado = preco;
+      userMsg(`Selecionado: ${nome} - R$${preco.toFixed(2)}`);
+      botMsg('📧 Por favor, informe seu e-mail:');
+      estadoChat = 'aguardando_email';
+    }
+
+    async function selecionarPagamento(metodo) {
+      const formas = { 'pix': 'PIX', 'cartao': 'Cartão', 'chave': 'Chave Promoção' };
+      userMsg(`Forma de pagamento: ${formas[metodo] || 'Desconhecida'}`);
+      
+      botMsg('⏳ Processando sua compra...');
+      
+      try {
+        const r = await fetch(apiBase+'/api/purchase/init', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            email: emailCompra,
+            product: produtoSelecionado,
+            price: precoSelecionado,
+            method: metodo
+          })
+        });
+        
+        const j = await r.json();
+        
+        if (j.orderId) {
+          botMsg(`✅ Pedido criado com sucesso! Redirecionando para o pagamento...`);
+          setTimeout(() => {
+            window.location.href = './paginas/banco-ficiticio/index.html?orderId=' + j.orderId;
+          }, 1500);
+        } else {
+          botMsg('❌ Erro ao processar compra. Tente novamente ou entre em contato com o suporte.');
+        }
+      } catch (e) {
+        botMsg('❌ Erro de conexão. Verifique sua internet e tente novamente.');
+      }
+      
+      estadoChat = '';
+      produtoSelecionado = '';
+      precoSelecionado = 0;
+      emailCompra = '';
+    }
+  
+  
+    function userMsg(msg) {
+      const chatBody = document.getElementById('chatBody');
+      chatBody.innerHTML += `
+        <div style="margin-bottom: 10px; text-align: right;">
+          <div style="display: inline-block; background-color: #ff004f; padding: 10px; border-radius: 10px; color: white; max-width: 80%;">
+            ${msg}
+          </div>
+        </div>`;
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+  
+    function botMsg(msg) {
+      const chatBody = document.getElementById('chatBody');
+      chatBody.innerHTML += `
+        <div style="margin-bottom: 10px; text-align: left;">
+          <div style="display: inline-block; background-color: #333; padding: 10px; border-radius: 10px; color: white; max-width: 80%;">
+            ${msg}
+          </div>
+        </div>`;
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+  
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (msg !== '') {
+        input.value = '';
+        responderOpcao(msg);
+      }
+    }
+  </script>
+  
